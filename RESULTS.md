@@ -14,3 +14,40 @@ The router achieved 27.50% accuracy on the build set and 18.33% on the held-out 
 The majority-category baseline achieved 33.33% on the held-out set, outperforming the current router.
 
 This shows that the keyword-based router does not yet generalize well to unseen tickets. Further improvements to keyword coverage and rule priority are needed.
+
+
+## Forward-Chaining Router Results
+
+### Accuracy
+- Router build accuracy: 33.33%
+- Router held-out accuracy: 20.00%
+- Majority-category baseline held-out accuracy: 33.33%
+- Build tickets: 240
+- Held-out tickets: 60
+- Training misses: 160
+
+### Forward-Chaining Decision Trace
+
+Added a two-rule chain to identify account sign-in problems.
+
+**T001:** "How do I see which devices are signed in to my account?"
+
+1. Rule 1: derive `sign_in_problem`.
+2. Rule 2: assign `account`.
+
+The ordinary `route()` function continues to return only the predicted category. The new `route_with_trace()` function returns the category and ordered rule names.
+
+**T060:** "My notes are not syncing between my laptop and my phone."
+
+- Rule fired: `technical_keyword_match`
+- Predicted category: `technical`
+
+### Evaluation and Data Separation
+
+The forward-chaining rule was motivated by T001, an incorrectly classified training ticket. The training data was used to identify and improve the rule.
+
+The held-out test data was kept separate and used only for evaluation, not for developing or changing the rules.
+
+The router achieved 33.33% build accuracy and 20.00% held-out accuracy, compared with a 33.33% majority-category baseline on held-out data.
+
+The results show that the new chain improved account-ticket recognition, but overall router coverage remains limited.

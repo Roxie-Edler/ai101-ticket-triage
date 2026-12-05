@@ -56,9 +56,12 @@ TECHNICAL_KEYWORDS = {
 }
 
 
-def route_ticket(text):
-    """Determine the ticket category using keyword matching."""
+
+def route_with_trace(text):
+    """Return the predicted category and ordered rules that fired."""
     words = normalize_text(text)
+    trace = []
+    facts = set()
 
     payment_keywords = {
         "payment", "pymt", "pay", "paid",
@@ -69,20 +72,43 @@ def route_ticket(text):
         "failed", "failure", "declined", "blocked"
     }
 
-    # Billing priority: require both payment evidence and failure.
+    # Billing has priority when payment evidence and failure coincide.
     if (words.intersection(payment_keywords)
             and words.intersection(failure_keywords)):
-        return "billing"
+        trace.append("billing_payment_failure")
+        return "billing", trace
 
-    # Technical is checked after the specific billing rule.
-    elif words.intersection(TECHNICAL_KEYWORDS):
-        return "technical"
+    # Rule 1: Derive the intermediate sign-in fact.
+    sign_in_clues = {
+        "login", "signin", "signed", "password", "otp"
+    }
 
-    # Default category.
-    else:
-        return "other"
-    
+    if words.intersection(sign_in_clues):
+        facts.add("sign_in_problem")
+        trace.append("Rule 1: derive sign_in_problem")
+
+    # Rule 2: Use the intermediate fact to assign Account.
+    if "sign_in_problem" in facts:
+        trace.append("Rule 2: assign account")
+        return "account", trace
+
+    # Technical rule runs after the more specific rules.
+    if words.intersection(TECHNICAL_KEYWORDS):
+        trace.append("technical_keyword_match")
+        return "technical", trace
+
+    # Default rule.
+    trace.append("default_other")
+    return "other", trace
+
 
 def route(text):
-    """Route a ticket using the existing classifier."""
-    return route_ticket(text)
+    """Return only the predicted category."""
+    category, _ = route_with_trace(text)
+    return category
+
+
+def route_ticket(text):
+    """Maintain compatibility with the existing router interface."""
+    return route(text)
+
