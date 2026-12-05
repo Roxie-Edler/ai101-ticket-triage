@@ -51,3 +51,26 @@ The held-out test data was kept separate and used only for evaluation, not for d
 The router achieved 33.33% build accuracy and 20.00% held-out accuracy, compared with a 33.33% majority-category baseline on held-out data.
 
 The results show that the new chain improved account-ticket recognition, but overall router coverage remains limited.
+
+Breadth-First Search (BFS)
+
+Implemented breadth-first search using a FIFO deque frontier.
+
+Marks states visited when discovered to prevent duplicate visits.
+Records parent relationships to reconstruct the route.
+Returns the shortest path when a goal is reachable.
+Returns None when no route exists.
+Tracks path length, explored states, and maximum frontier size.
+Test results
+
+Reachable goal
+
+bfs | maze | path 4, explored 7, max frontier 2
+
+Route: (0,0) → (1,0) → (1,1) → (2,1) → (2,2)
+
+Unreachable goal
+
+bfs | maze | path None, explored 2, max frontier 1
+
+Both tests passed.

@@ -1,3 +1,5 @@
+from collections import deque
+
 def neighbors(maze, state):
     """Return valid neighboring open cells in up, down, left, right order."""
     row, col = state
@@ -28,18 +30,73 @@ def neighbors(maze, state):
 
     return valid
 
+def bfs(maze, start, goal):
+    """Find a shortest path using breadth-first search."""
+    frontier = deque([start])
+    visited = {start}
+    parent = {start: None}
+
+    explored = 0
+    max_frontier = 1
+
+    while frontier:
+        current = frontier.popleft()
+        explored += 1
+
+        if current == goal:
+            path = []
+            state = goal
+
+            while state is not None:
+                path.append(state)
+                state = parent[state]
+
+            path.reverse()
+            return path, explored, max_frontier
+
+        for next_state in neighbors(maze, current):
+            if next_state not in visited:
+                visited.add(next_state)
+                parent[next_state] = current
+                frontier.append(next_state)
+
+        max_frontier = max(max_frontier, len(frontier))
+
+    return None, explored, max_frontier
+
 if __name__ == "__main__":
+
+    # Reachable maze
     maze = [
-        ". . #".replace(" ", ""),
+        "..#",
         "...",
         "#.."
     ]
 
-    print("Corner cell (0, 0):")
-    print(neighbors(maze, (0, 0)))
+    path, explored, max_frontier = bfs(
+        maze, (0, 0), (2, 2)
+    )
 
-    print("\nBlocked cell (0, 2):")
-    print(neighbors(maze, (0, 2)))
+    print("Reachable goal:")
+    print(
+        f"bfs | maze | path {len(path) - 1}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+    print("Route:", path)
 
-    print("\nCell with multiple neighbors (1, 1):")
-    print(neighbors(maze, (1, 1)))
+    # Unreachable maze
+    maze2 = [
+        "..#",
+        "###",
+        "#.."
+    ]
+
+    path, explored, max_frontier = bfs(
+        maze2, (0, 0), (2, 2)
+    )
+
+    print("\nUnreachable goal:")
+    print(
+        f"bfs | maze | path None, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
