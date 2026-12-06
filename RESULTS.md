@@ -74,3 +74,26 @@ Unreachable goal
 bfs | maze | path None, explored 2, max frontier 1
 
 Both tests passed.
+
+Depth-First Search (DFS)
+
+Implemented DFS using a Python list as a LIFO stack.
+
+Uses append() to add states and pop() to explore the most recently added state.
+Marks states visited when discovered.
+Records parent relationships for path reconstruction.
+Returns None when the goal is unreachable.
+Tracks path length, explored states, and maximum frontier size.
+Test results
+
+Reachable goal
+
+dfs | maze | path 4, explored 5, max frontier 3
+
+Route: (0,0) → (0,1) → (1,1) → (1,2) → (2,2)
+
+Unreachable goal
+
+dfs | maze | path None, explored 2, max frontier 1
+
+Both DFS tests passed. Existing BFS tests also continue to pass.

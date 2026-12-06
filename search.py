@@ -1,12 +1,13 @@
+
 from collections import deque
 
+
 def neighbors(maze, state):
-    """Return valid neighboring open cells in up, down, left, right order."""
+    """Return valid neighbors in up, down, left, right order."""
     row, col = state
     rows = len(maze)
     cols = len(maze[0])
 
-    # A blocked starting cell has no valid neighbors.
     if maze[row][col] == "#":
         return []
 
@@ -29,6 +30,7 @@ def neighbors(maze, state):
             valid.append((new_row, new_col))
 
     return valid
+
 
 def bfs(maze, start, goal):
     """Find a shortest path using breadth-first search."""
@@ -64,6 +66,42 @@ def bfs(maze, start, goal):
 
     return None, explored, max_frontier
 
+
+def dfs(maze, start, goal):
+    """Find a path using depth-first search."""
+    frontier = [start]
+    visited = {start}
+    parent = {start: None}
+
+    explored = 0
+    max_frontier = 1
+
+    while frontier:
+        current = frontier.pop()
+        explored += 1
+
+        if current == goal:
+            path = []
+            state = goal
+
+            while state is not None:
+                path.append(state)
+                state = parent[state]
+
+            path.reverse()
+            return path, explored, max_frontier
+
+        for next_state in neighbors(maze, current):
+            if next_state not in visited:
+                visited.add(next_state)
+                parent[next_state] = current
+                frontier.append(next_state)
+
+        max_frontier = max(max_frontier, len(frontier))
+
+    return None, explored, max_frontier
+
+
 if __name__ == "__main__":
 
     # Reachable maze
@@ -73,17 +111,6 @@ if __name__ == "__main__":
         "#.."
     ]
 
-    path, explored, max_frontier = bfs(
-        maze, (0, 0), (2, 2)
-    )
-
-    print("Reachable goal:")
-    print(
-        f"bfs | maze | path {len(path) - 1}, "
-        f"explored {explored}, max frontier {max_frontier}"
-    )
-    print("Route:", path)
-
     # Unreachable maze
     maze2 = [
         "..#",
@@ -91,12 +118,50 @@ if __name__ == "__main__":
         "#.."
     ]
 
+    # BFS reachable test
+    path, explored, max_frontier = bfs(
+        maze, (0, 0), (2, 2)
+    )
+
+    print("BFS reachable goal:")
+    print(
+        f"bfs | maze | path {len(path) - 1}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+    print("Route:", path)
+
+    # BFS unreachable test
     path, explored, max_frontier = bfs(
         maze2, (0, 0), (2, 2)
     )
 
-    print("\nUnreachable goal:")
+    print("\nBFS unreachable goal:")
     print(
-        f"bfs | maze | path None, "
+        f"bfs | maze | path {path}, "
         f"explored {explored}, max frontier {max_frontier}"
     )
+
+    # DFS reachable test
+    path, explored, max_frontier = dfs(
+        maze, (0, 0), (2, 2)
+    )
+
+    print("\nDFS reachable goal:")
+    print(
+        f"dfs | maze | path {len(path) - 1}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+    print("Route:", path)
+
+    # DFS unreachable test
+    path, explored, max_frontier = dfs(
+        maze2, (0, 0), (2, 2)
+    )
+
+    print("\nDFS unreachable goal:")
+    print(
+        f"dfs | maze | path {path}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+
+
