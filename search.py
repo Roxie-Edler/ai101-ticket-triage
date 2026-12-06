@@ -104,14 +104,14 @@ def dfs(maze, start, goal):
 
 if __name__ == "__main__":
 
-    # Reachable maze
+    # Original reachable maze
     maze = [
         "..#",
         "...",
         "#.."
     ]
 
-    # Unreachable maze
+    # Original unreachable maze
     maze2 = [
         "..#",
         "###",
@@ -164,4 +164,35 @@ if __name__ == "__main__":
         f"explored {explored}, max frontier {max_frontier}"
     )
 
+    # Comparison maze: DFS follows a longer branch first
+    comparison_maze = [
+        "##....",
+        "##..#.",
+        "###.#.",
+        "###..."
+    ]
 
+    start = (3, 3)
+    goal = (0, 3)
+
+    print("\nBFS vs DFS comparison:")
+
+    path, explored, max_frontier = bfs(
+        comparison_maze, start, goal
+    )
+
+    print(
+        f"bfs | maze | path {len(path) - 1}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+    print("BFS route:", path)
+
+    path, explored, max_frontier = dfs(
+        comparison_maze, start, goal
+    )
+
+    print(
+        f"dfs | maze | path {len(path) - 1}, "
+        f"explored {explored}, max frontier {max_frontier}"
+    )
+    print("DFS route:", path)

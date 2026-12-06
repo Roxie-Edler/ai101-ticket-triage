@@ -97,3 +97,17 @@ Unreachable goal
 dfs | maze | path None, explored 2, max frontier 1
 
 Both DFS tests passed. Existing BFS tests also continue to pass.
+
+BFS vs DFS: Shortest-path comparison
+
+Tested both algorithms on a maze designed to make DFS follow a longer branch first.
+
+Algorithm	Path length	Explored states	Max frontier
+BFS	3	6	3
+DFS	7	8	2
+
+BFS found the shortest route in 3 moves, while DFS found a route of 7 moves.
+
+This demonstrates that DFS does not guarantee shortest paths. BFS guarantees a shortest path when all moves have equal cost because it explores states in increasing order of path length.
+
+Both algorithms also passed their existing reachable and unreachable goal tests.
