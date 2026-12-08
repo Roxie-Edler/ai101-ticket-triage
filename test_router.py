@@ -1,11 +1,11 @@
-from router import normalize_text, BILLING_KEYWORDS # type: ignore
+from router import route_ticket # type: ignore
 
-ticket = "I was charged for my subscription and want a refund!"
+tickets = [
+    "I got an email saying my payment failed, but my bank shows the money was taken.",
+    "My notes are not syncing between my laptop and phone.",
+]
 
-normalized_words = normalize_text(ticket)
-
-matches = normalized_words.intersection(BILLING_KEYWORDS)
-
-print("Normalized words:", sorted(normalized_words))
-print("Matching keywords:", sorted(matches))
-print("Billing match:", bool(matches))
+for ticket in tickets:
+    print("Ticket:", ticket)
+    print("Routed category:", route_ticket(ticket))
+    print()
