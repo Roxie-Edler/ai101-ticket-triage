@@ -75,6 +75,16 @@ def distance(a, b):
         sum((y - x) ** 2 for x, y in zip(a, b))
     )
 
+def cosine(a, b):
+    """Calculate cosine similarity between two vectors."""
+    magnitude_a = norm(a)
+    magnitude_b = norm(b)
+
+    if magnitude_a == 0 or magnitude_b == 0:
+        return 0.0
+
+    return dot(a, b) / (magnitude_a * magnitude_b)
+
 
 # Test vectors
 a = [1, 2]
@@ -110,3 +120,47 @@ print("Norms match:", math.isclose(python_norm, numpy_norm))
 print("Plain-Python distance:", python_distance)
 print("NumPy distance:", numpy_distance)
 print("Distances match:", math.isclose(python_distance, numpy_distance))
+
+# Compare the three closest training tickets
+# using distance and cosine similarity
+
+selected_index = 0
+selected_ticket = tickets[selected_index]
+selected_vector = vectors[selected_index]
+
+distance_scores = []
+cosine_scores = []
+
+for i, vector in enumerate(vectors):
+    if i == selected_index:
+        continue
+
+    distance_scores.append((
+        tickets[i]["id"],
+        distance(selected_vector, vector)
+    ))
+
+    cosine_scores.append((
+        tickets[i]["id"],
+        cosine(selected_vector, vector)
+    ))
+
+
+# Smallest distance is best
+distance_scores.sort(key=lambda item: item[1])
+
+# Largest cosine similarity is best
+cosine_scores.sort(key=lambda item: item[1], reverse=True)
+
+
+print("\nTicket similarity comparison")
+print("Selected ticket:", selected_ticket["id"])
+print("Ticket text:", selected_ticket["text"])
+
+print("\nTop three by Euclidean distance:")
+for ticket_id, score in distance_scores[:3]:
+    print(f"{ticket_id}: {score}")
+
+print("\nTop three by cosine similarity:")
+for ticket_id, score in cosine_scores[:3]:
+    print(f"{ticket_id}: {score}")
