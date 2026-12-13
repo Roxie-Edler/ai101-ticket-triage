@@ -1,6 +1,6 @@
 
-from tickets import load_tickets
-from vectors import tokenize, vocabulary, vectors, cosine
+from tickets import load_tickets # type: ignore
+from vectors import tokenize, vocabulary, vectors, cosine # type: ignore
 
 # Load training tickets only
 tickets = load_tickets("train")
