@@ -104,7 +104,7 @@ def classify(text, k=5):
 
 
 
-def bayes_scores(text, examples):
+def bayes_scores(text, examples, alpha=1.0):
     """Return normalized Naive Bayes scores for each category."""
     words = set(tokenize(text))
     categories = sorted({
@@ -135,10 +135,10 @@ def bayes_scores(text, examples):
                 if word in tokenize(example["text"])
             )
 
-            # Add-one smoothing, with two outcomes:
+            # Beta smoothing for two outcomes:
             # word present or word absent.
-            likelihood = (count + 1) / (
-                len(category_examples) + 2
+            likelihood = (count + alpha) / (
+                len(category_examples) + 2 * alpha
             )
 
             score += math.log(likelihood)
@@ -161,9 +161,9 @@ def bayes_scores(text, examples):
     }
 
 
-def bayes_classify(text, examples):
+def bayes_classify(text, examples, alpha=1.0):
     """Predict the category with the highest Bayes score."""
-    scores = bayes_scores(text, examples)
+    scores = bayes_scores(text, examples, alpha)
 
     return sorted(
         scores,

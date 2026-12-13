@@ -65,3 +65,14 @@ Some tickets are hard to label, just like a real inbox. When you disagree with a
 ## The maze
 
 In `data/maze.txt`, `#` is a wall, `.` is open floor, `S` is the start and `G` is the goal. You can move up, down, left or right, one cell per step, and never through a wall.
+
+
+Final Model Evaluation
+
+I selected the Multinomial Naive Bayes classifier with a smoothing parameter of α = 0.1 because it achieved the lowest tuning error of 0.2667 (16 incorrect predictions out of 60 tuning tickets).
+
+I then evaluated the selected classifier on the untouched test dataset of 60 tickets.
+
+The classifier incorrectly classified 21 tickets, producing a test error of 0.3500 and a test accuracy of 65.00%.
+
+The test error was higher than the tuning error, demonstrating that performance on unseen data can differ from performance during model selection. The held-out test dataset provides a more independent assessment of the classifier's ability to generalize.

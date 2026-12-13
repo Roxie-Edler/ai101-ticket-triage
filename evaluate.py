@@ -2,7 +2,7 @@
 from collections import Counter
 from tickets import load_tickets # type: ignore
 from router import route # type: ignore
-
+from classifier import bayes_classify # type: ignore
 
 def accuracy(predict, tickets):
     """Return the fraction of correctly classified tickets."""
@@ -58,12 +58,19 @@ if __name__ == "__main__":
     build_accuracy = accuracy(route, train_tickets)
     test_accuracy = accuracy(route, test_tickets)
     baseline_accuracy = accuracy(baseline_predict, test_tickets)
+    # Evaluate Naive Bayes using the selected tuning parameter.
+    bayes_predict = lambda text: bayes_classify(
+        text, train_tickets, alpha=0.1
+    )
+
+    bayes_accuracy = accuracy(bayes_predict, test_tickets)
 
     print("Evaluation results:")
     print(f"Majority category: {majority_category}")
     print(f"Router build accuracy: {build_accuracy:.2%}")
     print(f"Router held-out accuracy: {test_accuracy:.2%}")
     print(f"Baseline held-out accuracy: {baseline_accuracy:.2%}")
+    print(f"Naive Bayes held-out accuracy: {bayes_accuracy:.2%}")
     print(f"Build tickets: {len(train_tickets)}")
     print(f"Held-out tickets: {len(test_tickets)}")
 
