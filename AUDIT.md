@@ -7,3 +7,46 @@ Overall, the rule-based router performed better, with 12 errors (20%) compared w
 Initial Cause Analysis
 
 One possible explanation is that mobile tickets are shorter and contain less context than web tickets. Naive Bayes may have more difficulty classifying these shorter messages because there are fewer words available to match learned patterns.
+
+Responsible AI Audit: Transparency, Accountability, and Worker Impact
+1. Transparency and Inspectability
+
+The rule-based ticket router is more directly inspectable because a reviewer can see which keyword rules matched and why a ticket was assigned to a category.
+
+The Naive Bayes classifier provides category scores that show how strongly the ticket's words support each category. However, these scores do not provide a complete explanation of the decision.
+
+Neither method proves that a prediction is correct or fair.
+
+2. Accountability and Contestability
+
+If a ticket is routed incorrectly, the organization deploying the automated system remains accountable.
+
+Customers should be able to:
+
+See the category assigned to their ticket.
+Understand what information was used.
+Request a correction.
+Ask for human review or escalation.
+
+Customers should not have to bear the responsibility for correcting automated mistakes.
+
+3. Worker Impact
+
+Automation may replace some routine tasks while changing others.
+
+Replaced: Manually sorting routine support tickets into categories.
+Changed: Reviewing incorrectly routed tickets, correcting errors, and handling complicated customer issues that require human judgment.
+4. Worker-Side Mitigation
+
+Provide paid training to help support workers transition from manually sorting tickets to reviewing complex cases, correcting routing errors, and handling escalations.
+
+Measurement:
+
+Baseline: Record worker review accuracy before training.
+Target: At least 90% correct ticket reviews after training.
+Additional check: Compare post-training review accuracy against the pre-training baseline to determine whether training improved performance.
+5. Conclusion
+
+Automated ticket routing can save time, but responsible use requires transparency, accountability, human oversight, and support for workers whose responsibilities change.
+
+The organization should regularly evaluate routing decisions and make sure both customers and employees have ways to address problems.
