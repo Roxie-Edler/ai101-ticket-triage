@@ -76,3 +76,21 @@ I then evaluated the selected classifier on the untouched test dataset of 60 tic
 The classifier incorrectly classified 21 tickets, producing a test error of 0.3500 and a test accuracy of 65.00%.
 
 The test error was higher than the tuning error, demonstrating that performance on unseen data can differ from performance during model selection. The held-out test dataset provides a more independent assessment of the classifier's ability to generalize.
+
+The rule-based router achieved 80% accuracy on the 60 held-out test tickets, while the Naive Bayes classifier achieved 65%. Both classifiers correctly classified 38 tickets and incorrectly classified 11 tickets. The rule-based router was wrong on only one ticket that Naive Bayes classified correctly, whereas Naive Bayes was wrong on ten tickets that the rule-based router classified correctly. This suggests that the rule-based approach performed better on this particular test set, although both approaches made some errors.
+
+Error Analysis
+
+I inspected misclassified tickets from both the rule-based router and the Naive Bayes classifier.
+
+The rule-based router sometimes failed when tickets used unexpected wording or lacked keywords covered by its rules. For example, ticket T145 described an incorrect note count but was classified as other.
+
+Naive Bayes also made mistakes when words in a ticket were associated with a different category. For example, ticket T034 described resetting two-factor authentication but was classified as billing.
+
+Some tickets were difficult for both approaches, particularly when the descriptions were short or ambiguous.
+
+Overall, the errors demonstrate that keyword-based rules can miss unfamiliar descriptions, while statistical classifiers can assign too much weight to misleading words. Neither approach correctly handles every type of customer request.
+
+Final Classifier Recommendation
+
+I recommend the rule-based router over the Naive Bayes classifier. The rule-based router achieved 80% accuracy (48 out of 60 correct), compared with 65% accuracy (39 out of 60 correct) for Naive Bayes. The ticket-level comparison also showed that the rule-based router made only 1 error that Naive Bayes got right, while Naive Bayes made 10 errors that the rule-based router got right. Although both classifiers made mistakes, the rule-based router performed better overall on the held-out test data.
