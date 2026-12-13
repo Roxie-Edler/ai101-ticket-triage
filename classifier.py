@@ -1,6 +1,7 @@
 
 from tickets import load_tickets # type: ignore
 from vectors import tokenize, vocabulary, vectors, cosine # type: ignore
+import math
 
 # Load training tickets only
 tickets = load_tickets("train")
@@ -102,31 +103,104 @@ def classify(text, k=5):
     return prediction
 
 
+
+def bayes_scores(text, examples):
+    """Return normalized Naive Bayes scores for each category."""
+    words = set(tokenize(text))
+    categories = sorted({
+        example["category"] for example in examples
+    })
+
+    vocabulary = set()
+    for example in examples:
+        vocabulary.update(tokenize(example["text"]))
+
+    scores = {}
+
+    for category in categories:
+        category_examples = [
+            example for example in examples
+            if example["category"] == category
+        ]
+
+        category_prior = (
+            len(category_examples) / len(examples)
+        )
+
+        score = math.log(category_prior)
+
+        for word in words:
+            count = sum(
+                1 for example in category_examples
+                if word in tokenize(example["text"])
+            )
+
+            # Add-one smoothing, with two outcomes:
+            # word present or word absent.
+            likelihood = (count + 1) / (
+                len(category_examples) + 2
+            )
+
+            score += math.log(likelihood)
+
+        scores[category] = score
+
+    # Convert log scores into normalized probabilities.
+    maximum = max(scores.values())
+
+    exp_scores = {
+        category: math.exp(score - maximum)
+        for category, score in scores.items()
+    }
+
+    total = sum(exp_scores.values())
+
+    return {
+        category: score / total
+        for category, score in exp_scores.items()
+    }
+
+
+def bayes_classify(text, examples):
+    """Predict the category with the highest Bayes score."""
+    scores = bayes_scores(text, examples)
+
+    return sorted(
+        scores,
+        key=lambda category: (-scores[category], category)
+    )[0]
+
+
+
 if __name__ == "__main__":
 
-    test_tickets = [
+    self_written_tickets = [
         "My payment was charged twice and I need a refund",
         "I forgot my password and cannot log in",
         "The app crashes whenever I open it"
     ]
 
-    for text in test_tickets:
-        for k in (1, 5):
-            classify(text, k=k)
+    examples = tickets
 
-    # Verify the tie-breaking rule with a small controlled example
-    print("\nTie-breaking verification:")
+    print("\nBayes and KNN comparison")
 
-    example = [
-        ({"category": "billing"}, 0.95),
-        ({"category": "account"}, 0.80),
-        ({"category": "billing"}, 0.70),
-        ({"category": "account"}, 0.70)
-    ]
+    for text in self_written_tickets:
 
-    winner, votes, totals, tied = choose_winner(example)
+        scores = bayes_scores(text, examples)
+        prediction = bayes_classify(text, examples)
 
-    print("Votes:", votes)
-    print("Combined similarities:", totals)
-    print("Tied categories:", tied)
-    print("Winner:", winner)
+        print("\nTicket:", text)
+        print("Bayes scores:")
+
+        for category, score in sorted(scores.items()):
+            print(f"{category}: {score:.4f}")
+
+        print("Scores sum to 1:", math.isclose(
+            sum(scores.values()), 1.0
+        ))
+
+        print("Bayes prediction:", prediction)
+
+        knn_prediction = classify(text, k=5)
+        print("KNN prediction:", knn_prediction)
+
