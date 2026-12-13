@@ -50,3 +50,17 @@ Additional check: Compare post-training review accuracy against the pre-training
 Automated ticket routing can save time, but responsible use requires transparency, accountability, human oversight, and support for workers whose responsibilities change.
 
 The organization should regularly evaluate routing decisions and make sure both customers and employees have ways to address problems.
+
+6. Hybrid Router Results
+
+I tested the hybrid router using a confidence cutoff of 0.70 on the 60 held-out test tickets.
+
+Confidence cutoff: 0.70
+Automatic predictions: 50
+Human reviews: 10
+Correct automatic predictions: 36
+Incorrect automatic predictions: 14
+Automatic error rate: 28.00%
+Human review rate: 16.67%
+
+Tickets with confidence below 0.70 were sent for human review instead of being automatically routed. The 28% error rate applies only to automatically routed tickets. Human review accuracy was not measured, so I cannot claim that those tickets were resolved correctly.
