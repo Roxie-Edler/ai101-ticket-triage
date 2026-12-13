@@ -114,3 +114,26 @@ print("Refund given billing matches:", np.isclose(
 print("Billing given refund matches:", np.isclose(
     billing_given_refund, numpy_billing_given_refund
 ))
+
+word = "password"
+category = "account"
+
+prior_value = prior(category)
+likelihood = p_word_given_category(word, category)
+direct_posterior = p_category_given_word(category, word)
+
+bayes_posterior = (
+    prior_value * likelihood
+) / (
+    sum(
+        word in ticket["text"].lower().split()
+        for ticket in load_tickets("train")
+    ) / len(load_tickets("train"))
+)
+
+print("\nPassword verification")
+print("Prior:", prior_value)
+print("Likelihood:", likelihood)
+print("Bayes calculation:", bayes_posterior)
+print("Direct posterior:", direct_posterior)
+print("Results match:", abs(bayes_posterior - direct_posterior) < 1e-9)
