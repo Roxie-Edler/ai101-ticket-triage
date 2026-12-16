@@ -94,3 +94,17 @@ Overall, the errors demonstrate that keyword-based rules can miss unfamiliar des
 Final Classifier Recommendation
 
 I recommend the rule-based router over the Naive Bayes classifier. The rule-based router achieved 80% accuracy (48 out of 60 correct), compared with 65% accuracy (39 out of 60 correct) for Naive Bayes. The ticket-level comparison also showed that the rule-based router made only 1 error that Naive Bayes got right, while Naive Bayes made 10 errors that the rule-based router got right. Although both classifiers made mistakes, the rule-based router performed better overall on the held-out test data.
+
+
+Why I Chose the Hybrid Approach
+
+I chose a hybrid routing approach because it combines the strengths of keyword rules and machine-learning classification while providing a human-review option for uncertain predictions.
+
+There are several reasons for this decision:
+
+Keyword rules are interpretable. They provide predictable decisions for tickets that match specific patterns, and their reasoning can be inspected through routing traces.
+Naive Bayes handles tickets that rules cannot classify. The project contains 240 labeled training tickets that can be used to learn patterns from examples rather than relying entirely on manually written keywords.
+Human review provides a fallback. The confidence cutoff allows uncertain predictions to be sent for review instead of automatically assigning every ticket.
+The tuning results demonstrate a measurable trade-off. At a cutoff of 0.50, the hybrid system produced 9 incorrect automatic predictions and 1 human review on the 60 tuning tickets, giving a total cost of 10 under the unweighted objective. Higher cutoffs increased the total cost.
+
+The hybrid approach therefore combines interpretability, learned classification, and a mechanism for handling uncertainty.

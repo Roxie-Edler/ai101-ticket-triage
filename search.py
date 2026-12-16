@@ -26,7 +26,7 @@ def neighbors(maze, state):
 
         if (0 <= new_row < rows and
                 0 <= new_col < cols and
-                maze[new_row][new_col] == "."):
+                maze[new_row][new_col] in {".", "G"}):
             valid.append((new_row, new_col))
 
     return valid
